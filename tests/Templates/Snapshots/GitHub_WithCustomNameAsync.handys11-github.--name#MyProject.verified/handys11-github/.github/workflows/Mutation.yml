@@ -23,13 +23,13 @@ jobs:
       layout: ${{ steps.list.outputs.layout }}
       projects: ${{ steps.list.outputs.projects }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@0000000000000000000000000000000000000000 # v0.0.0
         with:
           persist-credentials: false
 
       - name: Setup .NET
         if: hashFiles('tests/MyProject.UnitTests/MyProject.UnitTests.csproj') != ''
-        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        uses: actions/setup-dotnet@0000000000000000000000000000000000000000 # v0.0.0
         with:
           dotnet-version: 10.0.x
 
@@ -66,12 +66,12 @@ jobs:
       matrix:
         project: ${{ fromJSON(needs.projects.outputs.projects) }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@0000000000000000000000000000000000000000 # v0.0.0
         with:
           persist-credentials: false
 
       - name: Setup .NET
-        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        uses: actions/setup-dotnet@0000000000000000000000000000000000000000 # v0.0.0
         with:
           dotnet-version: 10.0.x
 
@@ -101,7 +101,7 @@ jobs:
 
       - name: Upload mutation report
         if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@0000000000000000000000000000000000000000 # v0.0.0
         with:
           name: stryker-report-${{ matrix.project }}
           path: tests/MyProject.UnitTests/StrykerOutput/**/reports/mutation-report.html
@@ -114,12 +114,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@0000000000000000000000000000000000000000 # v0.0.0
         with:
           persist-credentials: false
 
       - name: Setup .NET
-        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        uses: actions/setup-dotnet@0000000000000000000000000000000000000000 # v0.0.0
         with:
           dotnet-version: 10.0.x
 
@@ -140,7 +140,7 @@ jobs:
 
       - name: Upload mutation report
         if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@0000000000000000000000000000000000000000 # v0.0.0
         with:
           name: stryker-report
           path: '**/StrykerOutput/**/reports/mutation-report.html'
