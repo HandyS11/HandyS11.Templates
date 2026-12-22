@@ -49,6 +49,8 @@ The `.editorconfig`, `.gitignore` and `.gitattributes` files exist twice (item t
 
 Each test uses `TemplateVerifierOptions` with a `TemplatePath` pointing directly into `src/content/<template>` (no install step needed). Tests generate snapshots under a `Snapshots/` directory; new or changed template output updates these snapshots on first run.
 
+The `handys11-github` tests mask every `uses:` pin (full SHA + `# vX.Y.Z`) with zeros before comparing, so a Dependabot bump of the template's workflows needs no snapshot update. An action pinned any other way is not masked and fails the test.
+
 ### Release flow
 
 Publishing is tag-driven. Pushing a `v*` tag triggers the CD workflow, which extracts the version from the tag, injects it into the `.csproj`, packs, and pushes to both NuGet.org and GitHub Packages.
